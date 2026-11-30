@@ -21,11 +21,11 @@
       <input type="text" id="name" placeholder="Full Name" required>
       <input type="email" id="email" placeholder="Email" required>
       <input type="text" id="address" placeholder="Shipping Address" required>
-      <input type="number" id="phonenumber" placeholder="Mobile number" required>
-      <select>
-        <option>Payment mode</option>
-        <option>Online Payment</option>
-        <option>Cash on delivery</option>
+      <input type="tel" id="phonenumber" name="phonenumber" placeholder="Mobile number" pattern="[0-9]{10}" title="Enter a 10-digit mobile number" required>
+      <select id="payment" name="payment" required>
+        <option value="">Payment mode</option>
+        <option value="online">Online Payment</option>
+        <option value="cod">Cash on delivery</option>
       </select>
 
       <button type="submit">Place Order</button>

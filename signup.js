@@ -8,10 +8,12 @@ document.getElementById("signupForm").addEventListener("submit", function (e) {
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
-    if (password !== confirmPassword) {
+    if (password.length < 8) {
+        alert("Password must be at least 8 characters long.");
+    } else if (password !== confirmPassword) {
         alert("Passwords do not match.");
     } else {
         alert("Successfully registered!");
-        // Redirect to login page or perform further registration steps
-    }
+        window.location.href = "login.html";
+    }
 });

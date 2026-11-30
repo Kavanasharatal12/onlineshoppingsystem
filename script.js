@@ -51,22 +51,28 @@ const products = [
   // Add product to cart
   function addToCart(productId) {
     const product = products.find(p => p.id === productId);
+    if (!product) return;
     cart.push(product);
     localStorage.setItem('cart', JSON.stringify(cart));
     updateCartCount();
   }
-  
+
   // Update cart count in the header
   function updateCartCount() {
     const cartCount = document.getElementById('cartCount');
+    // Not every page has the counter in its header
+    if (!cartCount) return;
     cartCount.textContent = cart.length;
   }
-  
+
   // Display cart items
   function displayCart() {
     const cartItems = document.getElementById('cartItems');
     cartItems.innerHTML = '';
     let total = 0;
+    if (cart.length === 0) {
+      cartItems.innerHTML = '<p>Your cart is empty. <a href="index.html">Continue shopping</a></p>';
+    }
     cart.forEach((item, index) => {
       const cartItem = document.createElement('div');
       cartItem.classList.add('cart-item');
@@ -78,7 +84,10 @@ const products = [
       cartItems.appendChild(cartItem);
       total += item.price;
     });
-    document.getElementById('totalPrice').textContent = total.toFixed(2);
+    const totalPrice = document.getElementById('totalPrice');
+    if (totalPrice) {
+      totalPrice.textContent = total.toFixed(2);
+    }
   }
   
   // Remove item from cart
@@ -98,6 +107,21 @@ const products = [
     window.location.href = 'checkout.html';
   }
   
+  // Save the notification preference shown on the home page
+  function saveNotificationSettings() {
+    const type = document.getElementById('notification-type').value;
+    const contact = document.getElementById('user-contact').value.trim();
+    const result = document.getElementById('notification-result');
+
+    if (!contact) {
+      result.textContent = 'Please enter a contact number or email.';
+      return;
+    }
+
+    localStorage.setItem('notificationSettings', JSON.stringify({ type, contact }));
+    result.textContent = `Saved. You will be notified by ${type} at ${contact}.`;
+  }
+
   // Checkout form submission
   document.getElementById('checkoutForm')?.addEventListener('submit', function(event) {
     event.preventDefault();
